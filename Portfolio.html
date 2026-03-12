@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vanessa Mvemba Mukanga · Portfolio</title>
+    <!-- Google Fonts & Font Awesome (icônes sociales) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* ---------- RESET & VARIABLES ---------- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #ffffff;
+            --surface: #f9fafb;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --accent: #10b981;        /* vert menthe moderne */
+            --accent-light: #d1fae5;
+            --border: #e5e7eb;
+            --card-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+            --transition: all 0.2s ease;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* ---------- TYPOGRAPHY ---------- */
+        h1, h2, h3 {
+            font-weight: 600;
+            line-height: 1.2;
+        }
+
+        h1 {
+            font-size: 3rem;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.5rem;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            position: relative;
+            display: inline-block;
+        }
+
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 4px;
+        }
+
+        h3 {
+            font-size: 1.25rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subhead {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin-bottom: 3rem;
+        }
+
+        /* ---------- HEADER & NAVIGATION ---------- */
+        header {
+            padding: 1.5rem 0;
+            border-bottom: 1px solid var(--border);
+            background-color: rgba(255,255,255,0.8);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-weight: 700;
+            font-size: 1.5rem;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+            font-weight: 500;
+        }
+
+        .nav-links a {
+            transition: var(--transition);
+            border-bottom: 2px solid transparent;
+            padding-bottom: 4px;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-primary);
+        }
+
+        /* ---------- HERO SECTION ---------- */
+        .hero {
+            padding: 5rem 0 4rem;
+        }
+
+        .hero-grid {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+        }
+
+        .hero-content {
+            flex: 1;
+        }
+
+        .hero-content p {
+            font-size: 1.125rem;
+            color: var(--text-secondary);
+            margin: 1.5rem 0 1rem;
+            max-width: 600px;
+        }
+
+        .hero-highlight {
+            background-color: var(--accent-light);
+            padding: 1rem 1.5rem;
+            border-radius: 16px;
+            border-left: 4px solid var(--accent);
+            margin: 1.5rem 0 2rem;
+            font-weight: 500;
+            color: var(--text-primary);
+        }
+
+        .hero-highlight i {
+            color: var(--accent);
+            margin-right: 0.5rem;
+        }
+
+        .hero-image {
+            flex: 0 0 280px;
+            height: 280px;
+            border-radius: 50%;
+            overflow: hidden;
+            background-color: var(--accent-light);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 8px solid white;
+            box-shadow: var(--card-shadow);
+        }
+
+        .hero-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: white;
+            font-weight: 500;
+            padding: 0.75rem 2rem;
+            border-radius: 40px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-primary);
+            border-color: var(--border);
+            margin-left: 1rem;
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background-color: var(--accent-light);
+            color: var(--text-primary);
+        }
+
+        .btn:hover {
+            background-color: #0e9f6e;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px -5px rgba(16, 185, 129, 0.3);
+        }
+
+        /* ---------- PROJETS SECTION ---------- */
+        .projets {
+            padding: 5rem 0;
+            background-color: var(--surface);
+        }
+
+        .projets-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .projet-card {
+            background: white;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: var(--card-shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+        }
+
+        .projet-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+            border-color: var(--accent-light);
+        }
+
+        .card-image {
+            height: 200px;
+            overflow: hidden;
+            background-color: var(--accent-light);
+        }
+
+        .card-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .projet-card:hover .card-image img {
+            transform: scale(1.05);
+        }
+
+        .card-content {
+            padding: 1.5rem;
+        }
+
+        .card-content h3 {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-primary);
+        }
+
+        .card-content p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin: 0.5rem 0 1rem;
+        }
+
+        .technos {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.25rem;
+        }
+
+        .technos span {
+            background: var(--surface);
+            padding: 0.25rem 0.75rem;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            border: 1px solid var(--border);
+        }
+
+        /* ---------- CONTACT SECTION ---------- */
+        .contact {
+            padding: 5rem 0;
+            text-align: center;
+        }
+
+        .contact h2::after {
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .contact-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .contact-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: var(--transition);
+            color: var(--text-secondary);
+        }
+
+        .contact-item i {
+            font-size: 2rem;
+            color: var(--text-primary);
+            background: var(--surface);
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+        }
+
+        .contact-item:hover i {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .contact-item:hover span {
+            color: var(--accent);
+        }
+
+        /* ---------- FOOTER ---------- */
+        footer {
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        /* ---------- RESPONSIVE ---------- */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-grid {
+                flex-direction: column-reverse;
+                text-align: center;
+            }
+
+            .hero-content p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .hero-image {
+                flex: 0 0 200px;
+                width: 200px;
+                height: 200px;
+                margin: 0 auto;
+            }
+
+            .btn-outline {
+                margin-left: 0.5rem;
+            }
+
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: 0;
+                right: 0;
+                background: white;
+                flex-direction: column;
+                align-items: center;
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
+                box-shadow: 0 20px 30px -10px rgba(0,0,0,0.1);
+                transform: translateY(-150%);
+                opacity: 0;
+                transition: transform 0.3s ease, opacity 0.3s ease;
+                pointer-events: none;
+                z-index: 99;
+            }
+
+            .nav-links.active {
+                transform: translateY(0);
+                opacity: 1;
+                pointer-events: all;
+            }
+
+            .menu-toggle {
+                display: block;
+            }
+
+            .projets-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-btns {
+                display: flex;
+                flex-direction: column;
+                gap: 1rem;
+                align-items: center;
+            }
+
+            .btn-outline {
+                margin-left: 0;
+            }
+
+            .contact-links {
+                gap: 1.5rem;
+            }
+        }
+
+        /* placeholder pour l'image de profil */
+        .avatar-placeholder {
+            background: linear-gradient(135deg, #10b981, #34d399);
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 5rem;
+            font-weight: 600;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container header-content">
+            <a href="#" class="logo">Vanessa<span>.</span></a>
+            <nav>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#accueil">Accueil</a></li>
+                    <li><a href="#projets">Projets</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+            <div class="menu-toggle" id="menuToggle">
+                <i class="fas fa-bars"></i>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- HERO / ACCUEIL -->
+        <section id="accueil" class="hero">
+            <div class="container hero-grid">
+                <div class="hero-content">
+                    <h1>Mvemba mukanga Vanessa</h1>
+                    <p>Étudiante en Bac 2 Technologie (IA) à l'Université Protestante de Lubumbashi. Passionnée par l'Afrique, je crée des projets web, mobile et Android avec une touche d'intelligence artificielle.</p>
+                    <div class="hero-highlight">
+                        <i class="fas fa-heart" style="color: var(--accent);"></i> J'aime l'Afrique, j'aime développer des solutions qui valorisent mon continent et mon pays. Mon projet actuel : une plateforme de vente de vêtements d'occasion et accessoires vintage.
+                    </div>
+                    <div class="hero-btns">
+                        <a href="#projets" class="btn">Voir mes projets</a>
+                        <a href="#contact" class="btn btn-outline">Me contacter</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- image de profil fictive (lettre) -->
+                    <div class="avatar-placeholder">V</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PROJETS -->
+        <section id="projets" class="projets">
+            <div class="container">
+                <h2>Mini-projets réalisés</h2>
+                <p class="section-subhead">Des applications concrètes, avec de vraies images, pour illustrer mon parcours.</p>
+                <div class="projets-grid">
+                    <!-- Carte projet 1 : Vintage Clothing E-commerce -->
+                    <div class="projet-card">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?w=400&auto=format" alt="Vêtements vintage suspendus" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3>Vintage & Occasion</h3>
+                            <p>Plateforme de vente de vêtements d'occasion et accessoires vintage. Interface simple et authentique, pensée pour la mode circulaire en Afrique.</p>
+                            <div class="technos">
+                                <span>HTML</span>
+                                <span>CSS</span>
+                                <span>JavaScript</span>
+                                <span>LocalStorage</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Carte projet 2 : Application de gestion de pharmacie -->
+                    <div class="projet-card">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1587854692152-cbe660dbde88?w=400&auto=format" alt="Étagères de pharmacie" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3>Gestion de pharmacie</h3>
+                            <p>Application de gestion des stocks, des ventes et des ordonnances. Interface intuitive pour les pharmaciens, développée avec PHP et MySQL.</p>
+                            <div class="technos">
+                                <span>PHP</span>
+                                <span>MySQL</span>
+                                <span>Bootstrap</span>
+                                <span>Chart.js</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Carte projet 3 : Horloge mondiale -->
+                    <div class="projet-card">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1509048191080-d2984bad6ae5?w=400&auto=format" alt="Horloge analogique" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3>Horloge mondiale</h3>
+                            <p>Horloge analogique & digitale avec fuseaux horaires. Design épuré et responsive, idéal pour voyager virtuellement.</p>
+                            <div class="technos">
+                                <span>JavaScript</span>
+                                <span>CSS</span>
+                                <span>Moment.js</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Carte projet 4 : Météo du moment -->
+                    <div class="projet-card">
+                        <div class="card-image">
+                            <img src="https://images.unsplash.com/photo-1534088568595-a066f410bcda?w=400&auto=format" alt="Ciel nuageux et soleil" loading="lazy">
+                        </div>
+                        <div class="card-content">
+                            <h3>Météo du moment</h3>
+                            <p>Widget météo utilisant une API publique. Icônes dynamiques et fond adapté aux conditions réelles.</p>
+                            <div class="technos">
+                                <span>API</span>
+                                <span>Fetch</span>
+                                <span>CSS Grid</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact" class="contact">
+            <div class="container contact-content">
+                <h2>Discutons</h2>
+                <p class="section-subhead" style="margin-left: auto; margin-right: auto;">Étudiante passionnée, ouverte aux opportunités et collaborations en Afrique et ailleurs.</p>
+                <div class="contact-links">
+                    <!-- Email mis à jour -->
+                    <a href="mailto:vanessamvemba4@gmail.com" class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email</span>
+                    </a>
+                    <!-- Lien GitHub (à personnaliser) -->
+                    <a href="#" class="contact-item">
+                        <i class="fab fa-github"></i>
+                        <span>GitHub</span>
+                    </a>
+                </div>
+                <p style="color: var(--text-secondary);">Basée à Lubumbashi · Disponible pour un stage</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>© 2026 Mvemba mukanga Vanessa — Conçu avec <i class="fas fa-heart" style="color: var(--accent);"></i> pour l'Afrique et le minimalisme</p>
+        </div>
+    </footer>
+
+    <!-- script menu mobile -->
+    <script>
+        const menuToggle = document.getElementById('menuToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        menuToggle.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
